@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { useEffect, useState, useRef } from 'react';
 import { getRecipes, type FormState } from '@/app/actions';
 import { parseRecipes, type Recipe } from '@/lib/recipe-parser';
@@ -45,7 +46,7 @@ function SubmitButton() {
 }
 
 export function IngredientForm() {
-  const [state, formAction] = useFormState(getRecipes, initialState);
+  const [state, formAction] = useActionState(getRecipes, initialState);
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
